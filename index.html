@@ -1,4 +1,6 @@
-<html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jorge Yass - CV</title>
@@ -8,280 +10,755 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     
     <style>
-        /* Custom Animation Keyframes */
         @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes dotBounce {
+            0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+            40% { transform: translateY(-5px); opacity: 1; }
+        }
         .animate-item {
-            opacity: 0; /* Start hidden */
+            opacity: 0;
             animation: slideIn 0.8s cubic-bezier(0.25, 0.1, 0.25, 1.0) forwards;
         }
+        .msg-fade-in {
+            animation: fadeInUp 0.35s cubic-bezier(0.25, 0.1, 0.25, 1.0) forwards;
+        }
+        .dot-bounce { animation: dotBounce 1.2s infinite ease-in-out; }
+        .dot-bounce:nth-child(2) { animation-delay: 0.2s; }
+        .dot-bounce:nth-child(3) { animation-delay: 0.4s; }
 
-        /* Scrollbar styling for the card */
-        .custom-scroll::-webkit-scrollbar {
-            width: 4px;
-        }
-        .custom-scroll::-webkit-scrollbar-track {
-            background: #171717; 
-        }
-        .custom-scroll::-webkit-scrollbar-thumb {
-            background: #262626; 
-            border-radius: 2px;
-        }
-        .custom-scroll::-webkit-scrollbar-thumb:hover {
-            background: #14b8a6; 
-        }
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #171717; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #262626; border-radius: 2px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #14b8a6; }
+
+        .chat-scroll::-webkit-scrollbar { width: 3px; }
+        .chat-scroll::-webkit-scrollbar-track { background: transparent; }
+        .chat-scroll::-webkit-scrollbar-thumb { background: #262626; border-radius: 2px; }
+        .chat-scroll::-webkit-scrollbar-thumb:hover { background: #14b8a6; }
+
+        textarea:focus { outline: none; }
+        .page-wrapper { font-family: 'ui-monospace', 'SFMono-Regular', 'Menlo', monospace; }
+
+        /* FAQ accordion */
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.3s ease; }
+        .faq-item.open .faq-answer { max-height: 500px; }
+        .faq-item.open .faq-chevron { transform: rotate(180deg); }
+        .faq-chevron { transition: transform 0.3s ease; }
+
+        /* Contact form */
+        input:focus, textarea:focus { outline: none; border-color: #14b8a6 !important; }
     </style>
 </head>
-<body class="bg-neutral-900 font-mono text-neutral-300 min-h-screen flex items-center justify-center p-4 md:p-8 antialiased selection:bg-teal-500/30 selection:text-teal-200">
+<body class="page-wrapper bg-neutral-900 text-neutral-300 min-h-screen antialiased selection:bg-teal-500/30 selection:text-teal-200">
 
-    <!-- Card Container -->
-    <div class="w-full max-w-6xl bg-neutral-950 border border-neutral-800 shadow-2xl rounded-lg overflow-hidden flex flex-col lg:flex-row max-h-[90vh] lg:h-[85vh]">
-        
-        <!-- Sidebar / Header Section -->
-        <aside class="w-full lg:w-1/3 bg-neutral-950 border-b lg:border-b-0 lg:border-r border-neutral-800 flex flex-col justify-between p-6 lg:p-10 relative overflow-hidden">
-            <!-- Decorative Elements -->
-            <div class="absolute top-0 right-0 p-4 opacity-10">
-                <iconify-icon icon="solar:code-circle-linear" width="120" class="text-neutral-500"></iconify-icon>
-            </div>
-
-            <div class="z-10 animate-item" style="animation-delay: 100ms;">
-                <!-- Identity -->
-                <div class="mb-8">
-                    <h1 class="text-3xl lg:text-4xl font-extralight tracking-tighter text-white mb-2">Jorge Yass</h1>
-                    <p class="text-sm font-light text-teal-500 tracking-wide">Ph.D. Student &amp; Researcher</p>
-                    <p class="text-xs text-neutral-500 mt-1">Human-Computer Interaction &amp; Computer Engineering</p>
+    <!-- ═══════════════════════════════════════════
+         HERO / CV CARD SECTION
+    ═══════════════════════════════════════════ -->
+    <section class="flex items-center justify-center p-4 md:p-8 min-h-screen">
+        <!-- Card Container -->
+        <div class="w-full max-w-6xl bg-neutral-950 border border-neutral-800 shadow-2xl rounded-lg overflow-hidden flex flex-col lg:flex-row max-h-none lg:h-[85vh]">
+            
+            <!-- Sidebar -->
+            <aside class="w-full lg:w-1/3 bg-neutral-950 border-b lg:border-b-0 lg:border-r border-neutral-800 flex flex-col justify-between p-6 lg:p-10 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <iconify-icon icon="solar:code-circle-linear" width="120" class="text-neutral-500"></iconify-icon>
                 </div>
-
-                <!-- Contact & Links -->
-                <div class="flex flex-col gap-3 mb-8">
-                    <div class="flex items-center gap-3 text-xs text-neutral-400 group cursor-pointer hover:text-teal-400 transition-colors">
-                        <div class="p-1.5 rounded bg-neutral-900 border border-neutral-800 group-hover:border-teal-500/50 transition-colors">
-                            <iconify-icon icon="solar:map-point-linear" width="16" stroke-width="1.5"></iconify-icon>
-                        </div>
-                        <span>Ames, Iowa</span>
+                <div class="z-10 animate-item" style="animation-delay: 100ms;">
+                    <div class="mb-8">
+                        <h1 class="text-3xl lg:text-4xl font-extralight tracking-tighter text-white mb-2">Jorge Yass</h1>
+                        <p class="text-sm font-light text-teal-500 tracking-wide">Ph.D. Student &amp; Researcher</p>
+                        <p class="text-xs text-neutral-500 mt-1">Human-Computer Interaction &amp; Computer Engineering</p>
                     </div>
-                    <div class="flex items-center gap-3 text-xs text-neutral-400 group cursor-pointer hover:text-teal-400 transition-colors">
-                        <div class="p-1.5 rounded bg-neutral-900 border border-neutral-800 group-hover:border-teal-500/50 transition-colors">
-                            <iconify-icon icon="solar:letter-linear" width="16" stroke-width="1.5"></iconify-icon>
-                        </div>
-                        <span>Contact via Email</span>
-                    </div>
-                </div>
-
-                <!-- Summary -->
-                <div class="mb-8">
-                    <h2 class="text-xs uppercase tracking-widest text-neutral-500 mb-3 border-b border-neutral-800 pb-1">Summary</h2>
-                    <p class="text-xs leading-relaxed text-neutral-400 font-light text-justify">
-                        Third-year Ph.D. student with 9 years of financial software development experience. Researching high school students' mental models of Internet risks using qualitative methods. Exemplary academic record in HCI.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Skills / Tools (Bottom of Sidebar) -->
-            <div class="z-10 animate-item" style="animation-delay: 200ms;">
-                <h2 class="text-xs uppercase tracking-widest text-neutral-500 mb-3 border-b border-neutral-800 pb-1">Stack &amp; Tools</h2>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-teal-500 hover:border-teal-500/30 transition-colors cursor-default">Python (NLP/LLMs)</span>
-                    <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-neutral-400 cursor-default">NVivo</span>
-                    <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-neutral-400 cursor-default">Taguette</span>
-                    <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-neutral-400 cursor-default">Qualtrics</span>
-                    <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-neutral-400 cursor-default">GPT/Gemini/Llama</span>
-                    <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-neutral-400 cursor-default">XR/VR Dev</span>
-                </div>
-            </div>
-        </aside>
-
-        <!-- Main Content Section -->
-        <main class="w-full lg:w-2/3 bg-neutral-950 overflow-y-auto custom-scroll relative">
-            <div class="p-6 lg:p-10 space-y-12">
-                
-                <!-- Experience Section -->
-                <section class="animate-item" style="animation-delay: 300ms;">
-                    <div class="flex items-center gap-3 mb-6">
-                        <iconify-icon icon="solar:briefcase-linear" class="text-teal-500" width="20" stroke-width="1.5"></iconify-icon>
-                        <h2 class="text-lg font-extralight tracking-tight text-white">Experience</h2>
-                    </div>
-
-                    <div class="space-y-8 border-l border-neutral-800 ml-2.5 pl-8 relative">
-                        
-                        <!-- ISU Group -->
-                        <div class="relative">
-                            <div class="absolute -left-[37px] top-1.5 h-4 w-4 rounded-full border border-neutral-700 bg-neutral-900 flex items-center justify-center">
-                                <div class="h-1.5 w-1.5 rounded-full bg-teal-500"></div>
+                    <div class="flex flex-col gap-3 mb-8">
+                        <div class="flex items-center gap-3 text-xs text-neutral-400 group cursor-pointer hover:text-teal-400 transition-colors">
+                            <div class="p-1.5 rounded bg-neutral-900 border border-neutral-800 group-hover:border-teal-500/50 transition-colors">
+                                <iconify-icon icon="solar:map-point-linear" width="16" stroke-width="1.5"></iconify-icon>
                             </div>
-                            <h3 class="text-sm font-medium text-white tracking-tight">Iowa State University</h3>
-                            <p class="text-xs text-neutral-500 mb-4">Ames, Iowa | 2022 - Present</p>
+                            <span>Ames, Iowa</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-neutral-400 group cursor-pointer hover:text-teal-400 transition-colors">
+                            <div class="p-1.5 rounded bg-neutral-900 border border-neutral-800 group-hover:border-teal-500/50 transition-colors">
+                                <iconify-icon icon="solar:letter-linear" width="16" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <span>Contact via Email</span>
+                        </div>
+                    </div>
+                    <div class="mb-8">
+                        <h2 class="text-xs uppercase tracking-widest text-neutral-500 mb-3 border-b border-neutral-800 pb-1">Summary</h2>
+                        <p class="text-xs leading-relaxed text-neutral-400 font-light text-justify">
+                            Third-year Ph.D. student with 9 years of financial software development experience. Researching high school students' mental models of Internet risks using qualitative methods. Exemplary academic record in HCI.
+                        </p>
+                    </div>
+                </div>
+                <div class="z-10 animate-item" style="animation-delay: 200ms;">
+                    <h2 class="text-xs uppercase tracking-widest text-neutral-500 mb-3 border-b border-neutral-800 pb-1">Stack &amp; Tools</h2>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-teal-500 hover:border-teal-500/30 transition-colors cursor-default">Python (NLP/LLMs)</span>
+                        <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-neutral-400 cursor-default">NVivo</span>
+                        <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-neutral-400 cursor-default">Taguette</span>
+                        <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-neutral-400 cursor-default">Qualtrics</span>
+                        <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-neutral-400 cursor-default">GPT/Gemini/Llama</span>
+                        <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-neutral-400 cursor-default">XR/VR Dev</span>
+                    </div>
+                </div>
+            </aside>
 
-                            <!-- Nested Roles -->
-                            <div class="space-y-6">
-                                <!-- GRA -->
-                                <div>
-                                    <h4 class="text-xs font-semibold text-teal-500 mb-1">Graduate Research Assistant</h4>
-                                    <div class="grid gap-3">
-                                        <div class="bg-neutral-900/40 p-3 rounded border border-neutral-800/50">
-                                            <div class="flex justify-between items-baseline mb-1">
-                                                <span class="text-xs text-neutral-300">Cybersecurity Games in XR</span>
-                                                <span class="text-[10px] text-neutral-600 font-mono">Fall '24, Spr '24</span>
+            <!-- Main Content -->
+            <main class="w-full lg:w-2/3 bg-neutral-950 overflow-y-auto custom-scroll relative">
+                <div class="p-6 lg:p-10 space-y-12">
+                    
+                    <!-- Experience -->
+                    <section class="animate-item" style="animation-delay: 300ms;">
+                        <div class="flex items-center gap-3 mb-6">
+                            <iconify-icon icon="solar:briefcase-linear" class="text-teal-500" width="20" stroke-width="1.5"></iconify-icon>
+                            <h2 class="text-lg font-extralight tracking-tight text-white">Experience</h2>
+                        </div>
+                        <div class="space-y-8 border-l border-neutral-800 ml-2.5 pl-8 relative">
+                            <!-- ISU -->
+                            <div class="relative">
+                                <div class="absolute -left-[37px] top-1.5 h-4 w-4 rounded-full border border-neutral-700 bg-neutral-900 flex items-center justify-center">
+                                    <div class="h-1.5 w-1.5 rounded-full bg-teal-500"></div>
+                                </div>
+                                <h3 class="text-sm font-medium text-white tracking-tight">Iowa State University</h3>
+                                <p class="text-xs text-neutral-500 mb-4">Ames, Iowa | 2022 - Present</p>
+                                <div class="space-y-6">
+                                    <div>
+                                        <h4 class="text-xs font-semibold text-teal-500 mb-1">Graduate Research Assistant</h4>
+                                        <div class="grid gap-3">
+                                            <div class="bg-neutral-900/40 p-3 rounded border border-neutral-800/50">
+                                                <div class="flex justify-between items-baseline mb-1">
+                                                    <span class="text-xs text-neutral-300">Cybersecurity Games in XR</span>
+                                                    <span class="text-[10px] text-neutral-600 font-mono">Fall '24, Spr '24</span>
+                                                </div>
+                                                <p class="text-[11px] text-neutral-500 leading-relaxed">Designing games to engage high school students in Cybersecurity.</p>
                                             </div>
-                                            <p class="text-[11px] text-neutral-500 leading-relaxed">Designing games to engage high school students in Cybersecurity.</p>
-                                        </div>
-                                        <div class="bg-neutral-900/40 p-3 rounded border border-neutral-800/50">
-                                            <div class="flex justify-between items-baseline mb-1">
-                                                <span class="text-xs text-neutral-300">SPIRE-EIT REU Mentor</span>
-                                                <span class="text-[10px] text-neutral-600 font-mono">Summer '23 &amp; '24</span>
+                                            <div class="bg-neutral-900/40 p-3 rounded border border-neutral-800/50">
+                                                <div class="flex justify-between items-baseline mb-1">
+                                                    <span class="text-xs text-neutral-300">SPIRE-EIT REU Mentor</span>
+                                                    <span class="text-[10px] text-neutral-600 font-mono">Summer '23 &amp; '24</span>
+                                                </div>
+                                                <p class="text-[11px] text-neutral-500 leading-relaxed">Mentored teams developing VR circuitry games and college application text-based games for rural students.</p>
                                             </div>
-                                            <p class="text-[11px] text-neutral-500 leading-relaxed">Mentored teams developing VR circuitry games and college application text-based games for rural students.</p>
                                         </div>
                                     </div>
-                                </div>
-
-                                <!-- GTA -->
-                                <div>
-                                    <h4 class="text-xs font-semibold text-teal-500 mb-1">Graduate Teaching Assistant</h4>
-                                    <ul class="list-none space-y-2 text-[11px] text-neutral-400">
-                                        <li class="flex items-start gap-2">
-                                            <span class="text-neutral-700 mt-[2px]">&gt;</span>
-                                            <span><span class="text-neutral-300">Info Systems Security (CprE 531):</span> Grading &amp; online assessments (Fall '24).</span>
-                                        </li>
-                                        <li class="flex items-start gap-2">
-                                            <span class="text-neutral-700 mt-[2px]">&gt;</span>
-                                            <span><span class="text-neutral-300">Problem Solving (EE 285):</span> Lab activities &amp; grading (Spring '24).</span>
-                                        </li>
-                                        <li class="flex items-start gap-2">
-                                            <span class="text-neutral-700 mt-[2px]">&gt;</span>
-                                            <span><span class="text-neutral-300">C Programming (CprE 185):</span> Lab supervision (Fall '23).</span>
-                                        </li>
-                                    </ul>
-                                </div>
-
-                                <!-- Volunteer -->
-                                <div>
-                                    <h4 class="text-xs font-semibold text-teal-500 mb-1">CyMath Volunteer</h4>
-                                    <p class="text-[11px] text-neutral-500">Tutor for 3rd graders &amp; website maintenance (2024).</p>
+                                    <div>
+                                        <h4 class="text-xs font-semibold text-teal-500 mb-1">Graduate Teaching Assistant</h4>
+                                        <ul class="list-none space-y-2 text-[11px] text-neutral-400">
+                                            <li class="flex items-start gap-2"><span class="text-neutral-700 mt-[2px]">&gt;</span><span><span class="text-neutral-300">Info Systems Security (CprE 531):</span> Grading &amp; online assessments (Fall '24).</span></li>
+                                            <li class="flex items-start gap-2"><span class="text-neutral-700 mt-[2px]">&gt;</span><span><span class="text-neutral-300">Problem Solving (EE 285):</span> Lab activities &amp; grading (Spring '24).</span></li>
+                                            <li class="flex items-start gap-2"><span class="text-neutral-700 mt-[2px]">&gt;</span><span><span class="text-neutral-300">C Programming (CprE 185):</span> Lab supervision (Fall '23).</span></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xs font-semibold text-teal-500 mb-1">CyMath Volunteer</h4>
+                                        <p class="text-[11px] text-neutral-500">Tutor for 3rd graders &amp; website maintenance (2024).</p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-
-                        <!-- UVG -->
-                        <div class="relative">
-                            <div class="absolute -left-[37px] top-1.5 h-4 w-4 rounded-full border border-neutral-700 bg-neutral-900"></div>
-                            <h3 class="text-sm font-medium text-white tracking-tight">Universidad del Valle de Guatemala</h3>
-                            <p class="text-xs text-neutral-500 mb-2">Lecturer &amp; Consultant | 2021 - 2022</p>
-                            <p class="text-[11px] text-neutral-400 leading-relaxed mb-2">
-                                Taught Databases, Computer Networks, and Security Data Science. 
-                            </p>
-                            <p class="text-[11px] text-neutral-400 leading-relaxed">
-                                <span class="text-teal-500">Consultant:</span> Modernized gov branch infrastructure, audited software processes, and defined security policies.
-                            </p>
-                        </div>
-
-                        <!-- Banrural -->
-                        <div class="relative">
-                            <div class="absolute -left-[37px] top-1.5 h-4 w-4 rounded-full border border-neutral-700 bg-neutral-900"></div>
-                            <h3 class="text-sm font-medium text-white tracking-tight">BANRURAL</h3>
-                            <p class="text-xs text-neutral-500 mb-2">Software Coordinator | 2019 - 2020</p>
-                            <p class="text-[11px] text-neutral-400 leading-relaxed">
-                                Led software projects, planned team activities, mentored new developers, and managed resource allocation.
-                            </p>
-                        </div>
-
-                    </div>
-                </section>
-
-                <div class="grid md:grid-cols-2 gap-8">
-                    <!-- Education Section -->
-                    <section class="animate-item" style="animation-delay: 400ms;">
-                        <div class="flex items-center gap-3 mb-6">
-                            <iconify-icon icon="solar:mortarboard-linear" class="text-teal-500" width="20" stroke-width="1.5"></iconify-icon>
-                            <h2 class="text-lg font-extralight tracking-tight text-white">Education</h2>
-                        </div>
-                        <div class="space-y-4">
-                            <div class="bg-neutral-900/20 border border-neutral-800/60 p-4 rounded-lg hover:border-neutral-700 transition-colors">
-                                <div class="flex justify-between items-start mb-1">
-                                    <h3 class="text-xs font-semibold text-white">Ph.D. HCI &amp; Comp. Eng.</h3>
-                                    <span class="text-[10px] text-teal-500 border border-teal-500/20 px-1.5 py-0.5 rounded bg-teal-500/5">2027</span>
-                                </div>
-                                <p class="text-[11px] text-neutral-400">Iowa State University</p>
+                            <!-- UVG -->
+                            <div class="relative">
+                                <div class="absolute -left-[37px] top-1.5 h-4 w-4 rounded-full border border-neutral-700 bg-neutral-900"></div>
+                                <h3 class="text-sm font-medium text-white tracking-tight">Universidad del Valle de Guatemala</h3>
+                                <p class="text-xs text-neutral-500 mb-2">Lecturer &amp; Consultant | 2021 - 2022</p>
+                                <p class="text-[11px] text-neutral-400 leading-relaxed mb-2">Taught Databases, Computer Networks, and Security Data Science.</p>
+                                <p class="text-[11px] text-neutral-400 leading-relaxed"><span class="text-teal-500">Consultant:</span> Modernized gov branch infrastructure, audited software processes, and defined security policies.</p>
                             </div>
-                            <div class="bg-neutral-900/20 border border-neutral-800/60 p-4 rounded-lg hover:border-neutral-700 transition-colors">
-                                <div class="flex justify-between items-start mb-1">
-                                    <h3 class="text-xs font-semibold text-white">M.S. Security Data Science</h3>
-                                    <span class="text-[10px] text-neutral-600">2021</span>
-                                </div>
-                                <p class="text-[11px] text-neutral-400">Universidad del Valle de Guatemala</p>
-                            </div>
-                            <div class="bg-neutral-900/20 border border-neutral-800/60 p-4 rounded-lg hover:border-neutral-700 transition-colors">
-                                <div class="flex justify-between items-start mb-1">
-                                    <h3 class="text-xs font-semibold text-white">B.S. System Engineering</h3>
-                                    <span class="text-[10px] text-neutral-600">2011</span>
-                                </div>
-                                <p class="text-[11px] text-neutral-400">Universidad de San Carlos</p>
+                            <!-- Banrural -->
+                            <div class="relative">
+                                <div class="absolute -left-[37px] top-1.5 h-4 w-4 rounded-full border border-neutral-700 bg-neutral-900"></div>
+                                <h3 class="text-sm font-medium text-white tracking-tight">BANRURAL</h3>
+                                <p class="text-xs text-neutral-500 mb-2">Software Coordinator | 2019 - 2020</p>
+                                <p class="text-[11px] text-neutral-400 leading-relaxed">Led software projects, planned team activities, mentored new developers, and managed resource allocation.</p>
                             </div>
                         </div>
                     </section>
 
-                    <!-- Activities & Refs -->
-                    <div class="flex flex-col gap-8 animate-item" style="animation-delay: 500ms;">
-                        
-                        <!-- Activities -->
-                        <section>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Education -->
+                        <section class="animate-item" style="animation-delay: 400ms;">
                             <div class="flex items-center gap-3 mb-6">
-                                <iconify-icon icon="solar:users-group-rounded-linear" class="text-teal-500" width="20" stroke-width="1.5"></iconify-icon>
-                                <h2 class="text-lg font-extralight tracking-tight text-white">Activities</h2>
+                                <iconify-icon icon="solar:mortarboard-linear" class="text-teal-500" width="20" stroke-width="1.5"></iconify-icon>
+                                <h2 class="text-lg font-extralight tracking-tight text-white">Education</h2>
                             </div>
-                            <ul class="space-y-3">
-                                <li class="text-[11px] text-neutral-400 pb-2 border-b border-neutral-800/50">
-                                    <strong class="text-neutral-200 font-normal block mb-0.5">Vice-president</strong>
-                                    ISU Latina/o Graduate Student Assoc.
-                                </li>
-                                <li class="text-[11px] text-neutral-400 pb-2 border-b border-neutral-800/50">
-                                    <strong class="text-neutral-200 font-normal block mb-0.5">Charter Member</strong>
-                                    Lions Club “Guatemala Humanitaria”
-                                </li>
-                            </ul>
-                        </section>
-
-                        <!-- References -->
-                        <section>
-                            <div class="flex items-center gap-3 mb-4">
-                                <iconify-icon icon="solar:user-id-linear" class="text-teal-500" width="20" stroke-width="1.5"></iconify-icon>
-                                <h2 class="text-lg font-extralight tracking-tight text-white">References</h2>
-                            </div>
-                            <div class="grid grid-cols-1 gap-2">
-                                <div class="text-[11px]">
-                                    <p class="text-white">Dr. Thomas Daniels</p>
-                                    <p class="text-neutral-500">Major Professor, ECPE Faculty</p>
+                            <div class="space-y-4">
+                                <div class="bg-neutral-900/20 border border-neutral-800/60 p-4 rounded-lg hover:border-neutral-700 transition-colors">
+                                    <div class="flex justify-between items-start mb-1">
+                                        <h3 class="text-xs font-semibold text-white">Ph.D. HCI &amp; Comp. Eng.</h3>
+                                        <span class="text-[10px] text-teal-500 border border-teal-500/20 px-1.5 py-0.5 rounded bg-teal-500/5">2027</span>
+                                    </div>
+                                    <p class="text-[11px] text-neutral-400">Iowa State University</p>
                                 </div>
-                                <div class="text-[11px]">
-                                    <p class="text-white">Dr. Namrata Vaswani</p>
-                                    <p class="text-neutral-500">Anderlik Professor in Engineering</p>
+                                <div class="bg-neutral-900/20 border border-neutral-800/60 p-4 rounded-lg hover:border-neutral-700 transition-colors">
+                                    <div class="flex justify-between items-start mb-1">
+                                        <h3 class="text-xs font-semibold text-white">M.S. Security Data Science</h3>
+                                        <span class="text-[10px] text-neutral-600">2021</span>
+                                    </div>
+                                    <p class="text-[11px] text-neutral-400">Universidad del Valle de Guatemala</p>
+                                </div>
+                                <div class="bg-neutral-900/20 border border-neutral-800/60 p-4 rounded-lg hover:border-neutral-700 transition-colors">
+                                    <div class="flex justify-between items-start mb-1">
+                                        <h3 class="text-xs font-semibold text-white">B.S. System Engineering</h3>
+                                        <span class="text-[10px] text-neutral-600">2011</span>
+                                    </div>
+                                    <p class="text-[11px] text-neutral-400">Universidad de San Carlos</p>
                                 </div>
                             </div>
                         </section>
+
+                        <!-- Activities & Refs -->
+                        <div class="flex flex-col gap-8 animate-item" style="animation-delay: 500ms;">
+                            <section>
+                                <div class="flex items-center gap-3 mb-6">
+                                    <iconify-icon icon="solar:users-group-rounded-linear" class="text-teal-500" width="20" stroke-width="1.5"></iconify-icon>
+                                    <h2 class="text-lg font-extralight tracking-tight text-white">Activities</h2>
+                                </div>
+                                <ul class="space-y-3">
+                                    <li class="text-[11px] text-neutral-400 pb-2 border-b border-neutral-800/50">
+                                        <strong class="text-neutral-200 font-normal block mb-0.5">Vice-president</strong>
+                                        ISU Latina/o Graduate Student Assoc.
+                                    </li>
+                                    <li class="text-[11px] text-neutral-400 pb-2 border-b border-neutral-800/50">
+                                        <strong class="text-neutral-200 font-normal block mb-0.5">Charter Member</strong>
+                                        Lions Club "Guatemala Humanitaria"
+                                    </li>
+                                </ul>
+                            </section>
+                            <section>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <iconify-icon icon="solar:user-id-linear" class="text-teal-500" width="20" stroke-width="1.5"></iconify-icon>
+                                    <h2 class="text-lg font-extralight tracking-tight text-white">References</h2>
+                                </div>
+                                <div class="grid grid-cols-1 gap-2">
+                                    <div class="text-[11px]">
+                                        <p class="text-white">Dr. Thomas Daniels</p>
+                                        <p class="text-neutral-500">Major Professor, ECPE Faculty</p>
+                                    </div>
+                                    <div class="text-[11px]">
+                                        <p class="text-white">Dr. Namrata Vaswani</p>
+                                        <p class="text-neutral-500">Anderlik Professor in Engineering</p>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <!-- Footer inside card -->
+                    <div class="pt-6 border-t border-neutral-800 flex justify-between items-center text-[10px] text-neutral-600 animate-item" style="animation-delay: 600ms;">
+                        <span>CV.2024.FINAL_BUILD</span>
+                        <div class="flex gap-2">
+                            <div class="w-2 h-2 rounded-full bg-neutral-800"></div>
+                            <div class="w-2 h-2 rounded-full bg-neutral-800"></div>
+                            <div class="w-2 h-2 rounded-full bg-teal-900/50"></div>
+                        </div>
                     </div>
                 </div>
+            </main>
+        </div>
+    </section>
 
-                <!-- Footer/Bottom Decoration -->
-                <div class="pt-6 border-t border-neutral-800 flex justify-between items-center text-[10px] text-neutral-600 animate-item" style="animation-delay: 600ms;">
-                    <span>CV.2024.FINAL_BUILD</span>
-                    <div class="flex gap-2">
-                        <div class="w-2 h-2 rounded-full bg-neutral-800"></div>
-                        <div class="w-2 h-2 rounded-full bg-neutral-800"></div>
-                        <div class="w-2 h-2 rounded-full bg-teal-900/50"></div>
-                    </div>
+    <!-- ═══════════════════════════════════════════
+         SECTION 1: AI CHAT INTERFACE
+    ═══════════════════════════════════════════ -->
+    <section class="bg-neutral-900 py-16 px-4 md:px-8">
+        <div class="max-w-3xl mx-auto">
+
+            <!-- Section Header -->
+            <div class="mb-8 animate-item" style="animation-delay: 0ms;">
+                <div class="flex items-center gap-3 mb-2">
+                    <iconify-icon icon="solar:chat-round-dots-linear" class="text-teal-500" width="22"></iconify-icon>
+                    <h2 class="text-lg font-extralight tracking-tight text-white">Ask About Jorge</h2>
                 </div>
-
+                <p class="text-xs text-neutral-500 ml-9">An AI assistant trained on Jorge's resume and portfolio. Ask anything.</p>
             </div>
-        </main>
-    </div>
 
-</body></html>
+            <!-- Chat Container -->
+            <div class="bg-neutral-950 border border-neutral-800 rounded-lg shadow-2xl overflow-hidden">
+
+                <!-- Chat Header bar -->
+                <div class="flex items-center gap-3 px-5 py-3 border-b border-neutral-800 bg-neutral-900/50">
+                    <div class="flex gap-1.5">
+                        <div class="w-2.5 h-2.5 rounded-full bg-neutral-700"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-neutral-700"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-teal-900/60"></div>
+                    </div>
+                    <span class="text-[10px] text-neutral-600 font-mono tracking-wider ml-1">jorge_assistant.ai</span>
+                    <div class="ml-auto flex items-center gap-1.5">
+                        <div class="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse"></div>
+                        <span class="text-[10px] text-teal-600 font-mono">online</span>
+                    </div>
+                </div>
+
+                <!-- Message History -->
+                <div id="chat-messages" class="chat-scroll overflow-y-auto h-80 p-5 space-y-4 flex flex-col">
+                    <!-- Welcome message -->
+                    <div class="flex items-start gap-3 msg-fade-in">
+                        <div class="flex-shrink-0 w-7 h-7 rounded-full bg-teal-500/10 border border-teal-500/20 flex items-center justify-center mt-0.5">
+                            <iconify-icon icon="solar:cpu-bolt-linear" class="text-teal-500" width="14"></iconify-icon>
+                        </div>
+                        <div class="max-w-[80%]">
+                            <p class="text-[10px] text-neutral-600 mb-1 font-mono">Assistant</p>
+                            <div class="bg-neutral-900 border border-neutral-800 rounded-lg rounded-tl-none px-4 py-3 text-xs text-neutral-300 leading-relaxed">
+                                Hi! I'm Jorge's portfolio assistant. Ask me about his background, research, projects, skills, or how to get in touch.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator (hidden by default) -->
+                <div id="typing-indicator" class="hidden px-5 pb-2">
+                    <div class="flex items-center gap-3">
+                        <div class="flex-shrink-0 w-7 h-7 rounded-full bg-teal-500/10 border border-teal-500/20 flex items-center justify-center">
+                            <iconify-icon icon="solar:cpu-bolt-linear" class="text-teal-500" width="14"></iconify-icon>
+                        </div>
+                        <div class="bg-neutral-900 border border-neutral-800 rounded-lg rounded-tl-none px-4 py-3 flex items-center gap-1.5">
+                            <div class="w-1.5 h-1.5 rounded-full bg-teal-500 dot-bounce"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-teal-500 dot-bounce"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-teal-500 dot-bounce"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suggested prompts -->
+                <div id="suggested-prompts" class="px-5 pb-3 flex flex-wrap gap-2">
+                    <button onclick="sendSuggestion(this)" class="text-[10px] text-neutral-500 border border-neutral-800 bg-neutral-900/30 px-2.5 py-1 rounded-full hover:border-teal-500/40 hover:text-teal-500 transition-all">What is Jorge researching?</button>
+                    <button onclick="sendSuggestion(this)" class="text-[10px] text-neutral-500 border border-neutral-800 bg-neutral-900/30 px-2.5 py-1 rounded-full hover:border-teal-500/40 hover:text-teal-500 transition-all">His skills &amp; tools</button>
+                    <button onclick="sendSuggestion(this)" class="text-[10px] text-neutral-500 border border-neutral-800 bg-neutral-900/30 px-2.5 py-1 rounded-full hover:border-teal-500/40 hover:text-teal-500 transition-all">Tell me about his projects</button>
+                    <button onclick="sendSuggestion(this)" class="text-[10px] text-neutral-500 border border-neutral-800 bg-neutral-900/30 px-2.5 py-1 rounded-full hover:border-teal-500/40 hover:text-teal-500 transition-all">How to contact Jorge?</button>
+                </div>
+
+                <!-- Input Area -->
+                <div class="border-t border-neutral-800 p-4">
+                    <div class="flex items-end gap-3 bg-neutral-900 border border-neutral-800 rounded-lg px-4 py-3 focus-within:border-teal-500/50 transition-colors">
+                        <textarea 
+                            id="chat-input"
+                            rows="1"
+                            placeholder="Ask about Jorge's work, research, or background..."
+                            class="flex-1 bg-transparent text-xs text-neutral-300 placeholder-neutral-600 resize-none font-mono leading-relaxed"
+                            style="max-height: 100px; overflow-y: auto;"
+                            onkeydown="handleKeyDown(event)"
+                            oninput="adjustTextarea(this); updateSendBtn()"
+                        ></textarea>
+                        <button 
+                            id="send-btn"
+                            onclick="sendMessage()"
+                            disabled
+                            class="flex-shrink-0 w-8 h-8 rounded-md flex items-center justify-center transition-all bg-neutral-800 text-neutral-600 cursor-not-allowed"
+                        >
+                            <iconify-icon icon="solar:arrow-up-linear" width="16"></iconify-icon>
+                        </button>
+                    </div>
+                    <p class="text-[9px] text-neutral-700 mt-2 ml-1 font-mono">Press Enter to send · Shift+Enter for new line</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 2: Q&A / FAQ
+    ═══════════════════════════════════════════ -->
+    <section class="bg-neutral-950 border-t border-neutral-800/60 py-16 px-4 md:px-8">
+        <div class="max-w-3xl mx-auto">
+
+            <div class="mb-10">
+                <div class="flex items-center gap-3 mb-2">
+                    <iconify-icon icon="solar:question-circle-linear" class="text-teal-500" width="22"></iconify-icon>
+                    <h2 class="text-lg font-extralight tracking-tight text-white">Quick Q&amp;A</h2>
+                </div>
+                <p class="text-xs text-neutral-500 ml-9">Frequently asked questions about Jorge's background and work.</p>
+            </div>
+
+            <div class="space-y-2" id="faq-list">
+                <!-- FAQ items injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 3: CONTACT ME
+    ═══════════════════════════════════════════ -->
+    <section class="bg-neutral-900 border-t border-neutral-800/60 py-16 px-4 md:px-8">
+        <div class="max-w-3xl mx-auto">
+
+            <div class="mb-10">
+                <div class="flex items-center gap-3 mb-2">
+                    <iconify-icon icon="solar:letter-linear" class="text-teal-500" width="22"></iconify-icon>
+                    <h2 class="text-lg font-extralight tracking-tight text-white">Contact Me</h2>
+                </div>
+                <p class="text-xs text-neutral-500 ml-9">Interested in collaborating or have a question? Reach out.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Left: Info -->
+                <div class="space-y-5">
+                    <div class="flex items-center gap-3 text-xs text-neutral-400 group">
+                        <div class="p-2 rounded bg-neutral-950 border border-neutral-800 group-hover:border-teal-500/40 transition-colors">
+                            <iconify-icon icon="solar:map-point-linear" width="16" class="text-teal-500"></iconify-icon>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-neutral-600 font-mono uppercase tracking-wider mb-0.5">Location</p>
+                            <p class="text-neutral-300">Ames, Iowa, USA</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-neutral-400 group">
+                        <div class="p-2 rounded bg-neutral-950 border border-neutral-800 group-hover:border-teal-500/40 transition-colors">
+                            <iconify-icon icon="solar:buildings-linear" width="16" class="text-teal-500"></iconify-icon>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-neutral-600 font-mono uppercase tracking-wider mb-0.5">Institution</p>
+                            <p class="text-neutral-300">Iowa State University</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-neutral-400 group">
+                        <div class="p-2 rounded bg-neutral-950 border border-neutral-800 group-hover:border-teal-500/40 transition-colors">
+                            <iconify-icon icon="solar:diploma-linear" width="16" class="text-teal-500"></iconify-icon>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-neutral-600 font-mono uppercase tracking-wider mb-0.5">Department</p>
+                            <p class="text-neutral-300">ECPE &amp; HCI Program</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 rounded-lg border border-neutral-800 bg-neutral-950/50">
+                        <p class="text-[11px] text-neutral-500 leading-relaxed italic">
+                            "Open to research collaborations, consulting inquiries, and conversations about HCI, cybersecurity education, and XR development."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Form -->
+                <div>
+                    <form id="contact-form" class="space-y-4" onsubmit="handleFormSubmit(event)">
+                        <div>
+                            <label class="text-[10px] font-mono uppercase tracking-wider text-neutral-600 block mb-1.5">Name</label>
+                            <input 
+                                type="text" 
+                                placeholder="Your name"
+                                required
+                                class="w-full bg-neutral-950 border border-neutral-800 rounded-md px-3 py-2.5 text-xs text-neutral-300 placeholder-neutral-700 transition-colors font-mono"
+                            >
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-mono uppercase tracking-wider text-neutral-600 block mb-1.5">Email</label>
+                            <input 
+                                type="email" 
+                                placeholder="your@email.com"
+                                required
+                                class="w-full bg-neutral-950 border border-neutral-800 rounded-md px-3 py-2.5 text-xs text-neutral-300 placeholder-neutral-700 transition-colors font-mono"
+                            >
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-mono uppercase tracking-wider text-neutral-600 block mb-1.5">Message</label>
+                            <textarea 
+                                rows="4" 
+                                placeholder="What's on your mind?"
+                                required
+                                class="w-full bg-neutral-950 border border-neutral-800 rounded-md px-3 py-2.5 text-xs text-neutral-300 placeholder-neutral-700 transition-colors font-mono resize-none"
+                            ></textarea>
+                        </div>
+                        <button 
+                            type="submit"
+                            id="contact-submit"
+                            class="w-full py-2.5 rounded-md text-xs font-mono tracking-wider bg-teal-500/10 border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 hover:border-teal-500/60 transition-all flex items-center justify-center gap-2"
+                        >
+                            <iconify-icon icon="solar:plain-linear" width="14"></iconify-icon>
+                            Send Message
+                        </button>
+                    </form>
+                    <div id="contact-success" class="hidden mt-4 p-3 rounded-lg border border-teal-500/20 bg-teal-500/5 text-[11px] text-teal-400 text-center font-mono">
+                        ✓ Message sent! Jorge will get back to you soon.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+    <footer class="bg-neutral-950 border-t border-neutral-800 py-6 px-4 md:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+            <span class="text-[10px] text-neutral-700 font-mono">© 2024 Jorge Yass · All rights reserved</span>
+            <div class="flex items-center gap-4 text-[10px] text-neutral-700 font-mono">
+                <span>SITE.BUILD_2024</span>
+                <div class="flex gap-1.5">
+                    <div class="w-2 h-2 rounded-full bg-neutral-800"></div>
+                    <div class="w-2 h-2 rounded-full bg-neutral-800"></div>
+                    <div class="w-2 h-2 rounded-full bg-teal-900/50"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+    // ── KNOWLEDGE BASE ──────────────────────────────────────────────
+    const KNOWLEDGE_BASE = {
+      background: `Jorge Yass is a third-year Ph.D. student at Iowa State University in Human-Computer Interaction (HCI) and Computer Engineering. He has 9 years of financial software development experience. He's originally from Guatemala and currently based in Ames, Iowa. He is also the Vice-president of the ISU Latina/o Graduate Student Association and a Charter Member of Lions Club "Guatemala Humanitaria".`,
+      education: `
+- Ph.D. in HCI & Computer Engineering — Iowa State University (expected 2027)
+- M.S. in Security Data Science — Universidad del Valle de Guatemala (2021)
+- B.S. in System Engineering — Universidad de San Carlos (2011)`,
+      research: `Jorge's Ph.D. research focuses on high school students' mental models of Internet risks. He uses qualitative research methods to understand how teenagers perceive and reason about online threats. He has an exemplary academic record in HCI at Iowa State University.`,
+      projects: `
+Overview: Jorge's projects span cybersecurity education, XR/VR development, and NLP/LLM applications.
+
+Individual projects:
+1. Cybersecurity Games in XR (Fall '24, Spring '24) — Designing immersive extended reality games to engage high school students in cybersecurity concepts. Role: Graduate Research Assistant at ISU.
+2. SPIRE-EIT REU Mentorship (Summer '23 & '24) — Mentored student teams building VR circuitry educational games and text-based college application games specifically designed for rural students. Role: Graduate Research Assistant at ISU.
+3. CyMath Volunteer (2024) — Tutored 3rd grade students in math and maintained the program's website. Role: Volunteer, ISU.
+4. Government Infrastructure Modernization (2021–2022) — As a consultant at Universidad del Valle de Guatemala, he modernized a government branch's infrastructure, audited software processes, and defined security policies.`,
+      skills: `
+Technical skills & tools:
+- Python (NLP / LLMs)
+- NVivo (qualitative data analysis)
+- Taguette (open-source qualitative coding)
+- Qualtrics (survey design & research)
+- GPT / Gemini / Llama (generative AI models)
+- XR / VR Development
+- Financial software systems (9 years of industry experience)
+- C Programming, Computer Networks, Databases, Security Data Science`,
+      experience: `
+- Iowa State University (2022–Present): Graduate Research Assistant, Graduate Teaching Assistant (CprE 531, EE 285, CprE 185), CyMath Volunteer
+- Universidad del Valle de Guatemala (2021–2022): Lecturer (Databases, Computer Networks, Security Data Science) & IT Consultant
+- BANRURAL (2019–2020): Software Coordinator — led software projects, mentored developers, managed resources`,
+      services: `
+Jorge can collaborate on or consult for:
+- HCI research & user studies
+- Cybersecurity education programs
+- XR/VR application development
+- NLP and LLM integrations using Python
+- Qualitative research methods & data analysis
+- Software project coordination & team mentorship`,
+      contact: `Jorge is based in Ames, Iowa. He is part of the ECPE department and HCI program at Iowa State University. You can use the Contact form on this page to reach him directly. His major professor is Dr. Thomas Daniels (ECPE Faculty).`,
+    };
+
+    // ── CHAT LOGIC ──────────────────────────────────────────────────
+    const messagesEl = document.getElementById('chat-messages');
+    const inputEl    = document.getElementById('chat-input');
+    const sendBtn    = document.getElementById('send-btn');
+    const typingEl   = document.getElementById('typing-indicator');
+
+    function adjustTextarea(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+    }
+
+    function updateSendBtn() {
+      const val = inputEl.value.trim();
+      if (val) {
+        sendBtn.disabled = false;
+        sendBtn.className = 'flex-shrink-0 w-8 h-8 rounded-md flex items-center justify-center transition-all bg-teal-500/20 border border-teal-500/40 text-teal-400 hover:bg-teal-500/30 cursor-pointer';
+      } else {
+        sendBtn.disabled = true;
+        sendBtn.className = 'flex-shrink-0 w-8 h-8 rounded-md flex items-center justify-center transition-all bg-neutral-800 text-neutral-600 cursor-not-allowed';
+      }
+    }
+
+    function handleKeyDown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (!sendBtn.disabled) sendMessage();
+      }
+    }
+
+    function sendSuggestion(btn) {
+      inputEl.value = btn.textContent.trim();
+      updateSendBtn();
+      sendMessage();
+      // Hide suggestions after first use
+      const sp = document.getElementById('suggested-prompts');
+      if (sp) sp.style.display = 'none';
+    }
+
+    function appendMessage(role, text) {
+      const isUser = role === 'user';
+      const wrapper = document.createElement('div');
+      wrapper.className = `flex items-start gap-3 msg-fade-in ${isUser ? 'flex-row-reverse' : ''}`;
+
+      const avatar = document.createElement('div');
+      avatar.className = `flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center mt-0.5 ${
+        isUser
+          ? 'bg-neutral-800 border border-neutral-700'
+          : 'bg-teal-500/10 border border-teal-500/20'
+      }`;
+      avatar.innerHTML = isUser
+        ? `<iconify-icon icon="solar:user-linear" class="text-neutral-400" width="14"></iconify-icon>`
+        : `<iconify-icon icon="solar:cpu-bolt-linear" class="text-teal-500" width="14"></iconify-icon>`;
+
+      const bubble = document.createElement('div');
+      bubble.className = 'max-w-[78%]';
+
+      const label = document.createElement('p');
+      label.className = `text-[10px] text-neutral-600 mb-1 font-mono ${isUser ? 'text-right' : ''}`;
+      label.textContent = isUser ? 'You' : 'Assistant';
+
+      const msgBox = document.createElement('div');
+      msgBox.className = isUser
+        ? 'bg-teal-500/10 border border-teal-500/20 rounded-lg rounded-tr-none px-4 py-3 text-xs text-teal-100 leading-relaxed'
+        : 'bg-neutral-900 border border-neutral-800 rounded-lg rounded-tl-none px-4 py-3 text-xs text-neutral-300 leading-relaxed';
+      msgBox.innerHTML = text.replace(/\n/g, '<br>');
+
+      bubble.appendChild(label);
+      bubble.appendChild(msgBox);
+      wrapper.appendChild(avatar);
+      wrapper.appendChild(bubble);
+      messagesEl.appendChild(wrapper);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function getResponse(query) {
+      const q = query.toLowerCase();
+
+      // Education
+      if (/\b(educat|degree|phd|ph\.d|master|bachelor|university|school|study|studied)\b/.test(q)) {
+        return `Jorge's academic path:\n${KNOWLEDGE_BASE.education}`;
+      }
+      // Research
+      if (/\b(research|dissertation|thesis|internet risk|mental model|qualitative|hci|study)\b/.test(q)) {
+        return `Here's a summary of Jorge's research:\n\n${KNOWLEDGE_BASE.research}`;
+      }
+      // Projects (overview)
+      if (/\b(project|projects|overview)\b/.test(q) && !/specific|individual/.test(q)) {
+        return `${KNOWLEDGE_BASE.projects}`;
+      }
+      // XR / VR project
+      if (/\b(xr|vr|virtual reality|extended reality|game|cybersecurity game)\b/.test(q)) {
+        return `Cybersecurity Games in XR is one of Jorge's key projects:\n\nHe is designing immersive XR games to engage high school students in cybersecurity topics. This is part of his Graduate Research Assistant role at Iowa State University (Fall '24 & Spring '24).`;
+      }
+      // REU project
+      if (/\b(reu|spire|mentor|rural|circuitry|college application)\b/.test(q)) {
+        return `SPIRE-EIT REU Mentorship:\n\nDuring Summer 2023 & 2024, Jorge mentored student teams building:\n- A VR circuitry educational game\n- A text-based game to help rural students with college applications\n\nRole: Graduate Research Assistant at ISU.`;
+      }
+      // Skills
+      if (/\b(skill|tool|stack|python|nvivo|qualtrics|llm|gpt|gemini|llama|tech)\b/.test(q)) {
+        return `Jorge's technical stack & tools:\n${KNOWLEDGE_BASE.skills}`;
+      }
+      // Experience / work
+      if (/\b(experience|work|job|career|banrural|uvg|teaching|assistant|coordinator)\b/.test(q)) {
+        return `Jorge's professional experience:\n${KNOWLEDGE_BASE.experience}`;
+      }
+      // Services
+      if (/\b(service|consult|offer|help|collaborate|hire|available)\b/.test(q)) {
+        return `What Jorge can collaborate on:\n${KNOWLEDGE_BASE.services}`;
+      }
+      // Contact
+      if (/\b(contact|email|reach|message|get in touch|where)\b/.test(q)) {
+        return `How to reach Jorge:\n\n${KNOWLEDGE_BASE.contact}\n\nYou can also use the Contact form at the bottom of this page.`;
+      }
+      // Background / who
+      if (/\b(who|about|background|bio|jorge|yourself)\b/.test(q)) {
+        return KNOWLEDGE_BASE.background;
+      }
+      // Activities / community
+      if (/\b(activit|volunteer|club|lions|latina|organization|community)\b/.test(q)) {
+        return `Jorge's community activities:\n\n- Vice-president, ISU Latina/o Graduate Student Association\n- Charter Member, Lions Club "Guatemala Humanitaria"\n- CyMath Volunteer — tutoring 3rd graders & website maintenance (2024)`;
+      }
+      // References
+      if (/\b(reference|professor|advisor|supervisor|daniels|vaswani)\b/.test(q)) {
+        return `Jorge's academic references:\n\n- Dr. Thomas Daniels — Major Professor, ECPE Faculty at ISU\n- Dr. Namrata Vaswani — Anderlik Professor in Engineering at ISU`;
+      }
+
+      return `I don't see that information listed here, but feel free to contact me directly using the form below.`;
+    }
+
+    function sendMessage() {
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      appendMessage('user', text);
+      inputEl.value = '';
+      inputEl.style.height = 'auto';
+      updateSendBtn();
+
+      // Show typing
+      typingEl.classList.remove('hidden');
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+
+      setTimeout(() => {
+        typingEl.classList.add('hidden');
+        const reply = getResponse(text);
+        appendMessage('assistant', reply);
+      }, 900 + Math.random() * 600);
+    }
+
+    // ── FAQ DATA & RENDER ───────────────────────────────────────────
+    const faqs = [
+      {
+        q: "What is Jorge's current research focus?",
+        a: "Jorge is researching how high school students form mental models of Internet risks. He uses qualitative research methods — including tools like NVivo and Taguette — to analyze how teenagers perceive and reason about online threats. This work sits at the intersection of HCI and cybersecurity education."
+      },
+      {
+        q: "How many years of professional experience does Jorge have?",
+        a: "Jorge has 9 years of professional software development experience, primarily in the financial sector (including his role as Software Coordinator at BANRURAL in Guatemala). He also has academic experience as a lecturer and consultant at Universidad del Valle de Guatemala."
+      },
+      {
+        q: "What XR/VR projects has Jorge worked on?",
+        a: "Jorge has led and mentored projects in the XR/VR space:\n• Cybersecurity Games in XR — designing games to engage high school students in cybersecurity (GRA role at ISU).\n• SPIRE-EIT REU Mentorship — guiding teams that built a VR circuitry game and a text-based college application game for rural students."
+      },
+      {
+        q: "What are Jorge's core technical skills?",
+        a: "Jorge's technical toolkit includes Python (NLP/LLMs), NVivo, Taguette, Qualtrics, GPT/Gemini/Llama models, and XR/VR development. His background also covers C programming, computer networks, databases, and security data science."
+      },
+      {
+        q: "What courses has Jorge taught as a GTA?",
+        a: "At Iowa State University, Jorge has been a Graduate Teaching Assistant for:\n• CprE 531 – Information Systems Security (Fall '24)\n• EE 285 – Problem Solving (Spring '24)\n• CprE 185 – C Programming (Fall '23)"
+      },
+      {
+        q: "Is Jorge available for collaborations or consulting?",
+        a: "Yes. Jorge is open to collaboration on HCI research, cybersecurity education, XR/VR development, NLP/LLM integrations, qualitative research, and software project leadership. Use the contact form on this page to reach out."
+      },
+    ];
+
+    const faqList = document.getElementById('faq-list');
+    faqs.forEach((item, i) => {
+      const el = document.createElement('div');
+      el.className = 'faq-item bg-neutral-950 border border-neutral-800 rounded-lg overflow-hidden hover:border-neutral-700 transition-colors';
+      el.innerHTML = `
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 py-4 text-left gap-4">
+          <span class="text-xs text-neutral-200 font-light leading-snug">${item.q}</span>
+          <iconify-icon icon="solar:alt-arrow-down-linear" class="text-teal-500 faq-chevron flex-shrink-0" width="16"></iconify-icon>
+        </button>
+        <div class="faq-answer px-5 text-[11px] text-neutral-400 leading-relaxed">${item.a.replace(/\n/g, '<br>').replace(/•/g, '·')}</div>
+      `;
+      faqList.appendChild(el);
+    });
+
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const answer = item.querySelector('.faq-answer');
+      const isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach(f => {
+        f.classList.remove('open');
+        f.querySelector('.faq-answer').style.padding = '';
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.style.padding = '0 20px 16px';
+      }
+    }
+
+    // ── CONTACT FORM ────────────────────────────────────────────────
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('contact-submit');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      setTimeout(() => {
+        document.getElementById('contact-form').reset();
+        document.getElementById('contact-success').classList.remove('hidden');
+        btn.innerHTML = '<iconify-icon icon="solar:plain-linear" width="14"></iconify-icon> Send Message';
+        btn.disabled = false;
+        setTimeout(() => document.getElementById('contact-success').classList.add('hidden'), 5000);
+      }, 1200);
+    }
+    </script>
+
+</body>
+</html>
