@@ -1,0 +1,287 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jorge Yass - CV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    
+    <style>
+        /* Custom Animation Keyframes */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-item {
+            opacity: 0; /* Start hidden */
+            animation: slideIn 0.8s cubic-bezier(0.25, 0.1, 0.25, 1.0) forwards;
+        }
+
+        /* Scrollbar styling for the card */
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #171717; 
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #262626; 
+            border-radius: 2px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #14b8a6; 
+        }
+    </style>
+</head>
+<body class="bg-neutral-900 font-mono text-neutral-300 min-h-screen flex items-center justify-center p-4 md:p-8 antialiased selection:bg-teal-500/30 selection:text-teal-200">
+
+    <!-- Card Container -->
+    <div class="w-full max-w-6xl bg-neutral-950 border border-neutral-800 shadow-2xl rounded-lg overflow-hidden flex flex-col lg:flex-row max-h-[90vh] lg:h-[85vh]">
+        
+        <!-- Sidebar / Header Section -->
+        <aside class="w-full lg:w-1/3 bg-neutral-950 border-b lg:border-b-0 lg:border-r border-neutral-800 flex flex-col justify-between p-6 lg:p-10 relative overflow-hidden">
+            <!-- Decorative Elements -->
+            <div class="absolute top-0 right-0 p-4 opacity-10">
+                <iconify-icon icon="solar:code-circle-linear" width="120" class="text-neutral-500"></iconify-icon>
+            </div>
+
+            <div class="z-10 animate-item" style="animation-delay: 100ms;">
+                <!-- Identity -->
+                <div class="mb-8">
+                    <h1 class="text-3xl lg:text-4xl font-extralight tracking-tighter text-white mb-2">Jorge Yass</h1>
+                    <p class="text-sm font-light text-teal-500 tracking-wide">Ph.D. Student &amp; Researcher</p>
+                    <p class="text-xs text-neutral-500 mt-1">Human-Computer Interaction &amp; Computer Engineering</p>
+                </div>
+
+                <!-- Contact & Links -->
+                <div class="flex flex-col gap-3 mb-8">
+                    <div class="flex items-center gap-3 text-xs text-neutral-400 group cursor-pointer hover:text-teal-400 transition-colors">
+                        <div class="p-1.5 rounded bg-neutral-900 border border-neutral-800 group-hover:border-teal-500/50 transition-colors">
+                            <iconify-icon icon="solar:map-point-linear" width="16" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        <span>Ames, Iowa</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-neutral-400 group cursor-pointer hover:text-teal-400 transition-colors">
+                        <div class="p-1.5 rounded bg-neutral-900 border border-neutral-800 group-hover:border-teal-500/50 transition-colors">
+                            <iconify-icon icon="solar:letter-linear" width="16" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        <span>Contact via Email</span>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="mb-8">
+                    <h2 class="text-xs uppercase tracking-widest text-neutral-500 mb-3 border-b border-neutral-800 pb-1">Summary</h2>
+                    <p class="text-xs leading-relaxed text-neutral-400 font-light text-justify">
+                        Third-year Ph.D. student with 9 years of financial software development experience. Researching high school students' mental models of Internet risks using qualitative methods. Exemplary academic record in HCI.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Skills / Tools (Bottom of Sidebar) -->
+            <div class="z-10 animate-item" style="animation-delay: 200ms;">
+                <h2 class="text-xs uppercase tracking-widest text-neutral-500 mb-3 border-b border-neutral-800 pb-1">Stack &amp; Tools</h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-teal-500 hover:border-teal-500/30 transition-colors cursor-default">Python (NLP/LLMs)</span>
+                    <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-neutral-400 cursor-default">NVivo</span>
+                    <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-neutral-400 cursor-default">Taguette</span>
+                    <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-neutral-400 cursor-default">Qualtrics</span>
+                    <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-neutral-400 cursor-default">GPT/Gemini/Llama</span>
+                    <span class="px-2 py-1 rounded-sm border border-neutral-800 bg-neutral-900/50 text-[10px] text-neutral-400 cursor-default">XR/VR Dev</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Section -->
+        <main class="w-full lg:w-2/3 bg-neutral-950 overflow-y-auto custom-scroll relative">
+            <div class="p-6 lg:p-10 space-y-12">
+                
+                <!-- Experience Section -->
+                <section class="animate-item" style="animation-delay: 300ms;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <iconify-icon icon="solar:briefcase-linear" class="text-teal-500" width="20" stroke-width="1.5"></iconify-icon>
+                        <h2 class="text-lg font-extralight tracking-tight text-white">Experience</h2>
+                    </div>
+
+                    <div class="space-y-8 border-l border-neutral-800 ml-2.5 pl-8 relative">
+                        
+                        <!-- ISU Group -->
+                        <div class="relative">
+                            <div class="absolute -left-[37px] top-1.5 h-4 w-4 rounded-full border border-neutral-700 bg-neutral-900 flex items-center justify-center">
+                                <div class="h-1.5 w-1.5 rounded-full bg-teal-500"></div>
+                            </div>
+                            <h3 class="text-sm font-medium text-white tracking-tight">Iowa State University</h3>
+                            <p class="text-xs text-neutral-500 mb-4">Ames, Iowa | 2022 - Present</p>
+
+                            <!-- Nested Roles -->
+                            <div class="space-y-6">
+                                <!-- GRA -->
+                                <div>
+                                    <h4 class="text-xs font-semibold text-teal-500 mb-1">Graduate Research Assistant</h4>
+                                    <div class="grid gap-3">
+                                        <div class="bg-neutral-900/40 p-3 rounded border border-neutral-800/50">
+                                            <div class="flex justify-between items-baseline mb-1">
+                                                <span class="text-xs text-neutral-300">Cybersecurity Games in XR</span>
+                                                <span class="text-[10px] text-neutral-600 font-mono">Fall '24, Spr '24</span>
+                                            </div>
+                                            <p class="text-[11px] text-neutral-500 leading-relaxed">Designing games to engage high school students in Cybersecurity.</p>
+                                        </div>
+                                        <div class="bg-neutral-900/40 p-3 rounded border border-neutral-800/50">
+                                            <div class="flex justify-between items-baseline mb-1">
+                                                <span class="text-xs text-neutral-300">SPIRE-EIT REU Mentor</span>
+                                                <span class="text-[10px] text-neutral-600 font-mono">Summer '23 &amp; '24</span>
+                                            </div>
+                                            <p class="text-[11px] text-neutral-500 leading-relaxed">Mentored teams developing VR circuitry games and college application text-based games for rural students.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- GTA -->
+                                <div>
+                                    <h4 class="text-xs font-semibold text-teal-500 mb-1">Graduate Teaching Assistant</h4>
+                                    <ul class="list-none space-y-2 text-[11px] text-neutral-400">
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-neutral-700 mt-[2px]">&gt;</span>
+                                            <span><span class="text-neutral-300">Info Systems Security (CprE 531):</span> Grading &amp; online assessments (Fall '24).</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-neutral-700 mt-[2px]">&gt;</span>
+                                            <span><span class="text-neutral-300">Problem Solving (EE 285):</span> Lab activities &amp; grading (Spring '24).</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-neutral-700 mt-[2px]">&gt;</span>
+                                            <span><span class="text-neutral-300">C Programming (CprE 185):</span> Lab supervision (Fall '23).</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- Volunteer -->
+                                <div>
+                                    <h4 class="text-xs font-semibold text-teal-500 mb-1">CyMath Volunteer</h4>
+                                    <p class="text-[11px] text-neutral-500">Tutor for 3rd graders &amp; website maintenance (2024).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UVG -->
+                        <div class="relative">
+                            <div class="absolute -left-[37px] top-1.5 h-4 w-4 rounded-full border border-neutral-700 bg-neutral-900"></div>
+                            <h3 class="text-sm font-medium text-white tracking-tight">Universidad del Valle de Guatemala</h3>
+                            <p class="text-xs text-neutral-500 mb-2">Lecturer &amp; Consultant | 2021 - 2022</p>
+                            <p class="text-[11px] text-neutral-400 leading-relaxed mb-2">
+                                Taught Databases, Computer Networks, and Security Data Science. 
+                            </p>
+                            <p class="text-[11px] text-neutral-400 leading-relaxed">
+                                <span class="text-teal-500">Consultant:</span> Modernized gov branch infrastructure, audited software processes, and defined security policies.
+                            </p>
+                        </div>
+
+                        <!-- Banrural -->
+                        <div class="relative">
+                            <div class="absolute -left-[37px] top-1.5 h-4 w-4 rounded-full border border-neutral-700 bg-neutral-900"></div>
+                            <h3 class="text-sm font-medium text-white tracking-tight">BANRURAL</h3>
+                            <p class="text-xs text-neutral-500 mb-2">Software Coordinator | 2019 - 2020</p>
+                            <p class="text-[11px] text-neutral-400 leading-relaxed">
+                                Led software projects, planned team activities, mentored new developers, and managed resource allocation.
+                            </p>
+                        </div>
+
+                    </div>
+                </section>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Education Section -->
+                    <section class="animate-item" style="animation-delay: 400ms;">
+                        <div class="flex items-center gap-3 mb-6">
+                            <iconify-icon icon="solar:mortarboard-linear" class="text-teal-500" width="20" stroke-width="1.5"></iconify-icon>
+                            <h2 class="text-lg font-extralight tracking-tight text-white">Education</h2>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-neutral-900/20 border border-neutral-800/60 p-4 rounded-lg hover:border-neutral-700 transition-colors">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h3 class="text-xs font-semibold text-white">Ph.D. HCI &amp; Comp. Eng.</h3>
+                                    <span class="text-[10px] text-teal-500 border border-teal-500/20 px-1.5 py-0.5 rounded bg-teal-500/5">2027</span>
+                                </div>
+                                <p class="text-[11px] text-neutral-400">Iowa State University</p>
+                            </div>
+                            <div class="bg-neutral-900/20 border border-neutral-800/60 p-4 rounded-lg hover:border-neutral-700 transition-colors">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h3 class="text-xs font-semibold text-white">M.S. Security Data Science</h3>
+                                    <span class="text-[10px] text-neutral-600">2021</span>
+                                </div>
+                                <p class="text-[11px] text-neutral-400">Universidad del Valle de Guatemala</p>
+                            </div>
+                            <div class="bg-neutral-900/20 border border-neutral-800/60 p-4 rounded-lg hover:border-neutral-700 transition-colors">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h3 class="text-xs font-semibold text-white">B.S. System Engineering</h3>
+                                    <span class="text-[10px] text-neutral-600">2011</span>
+                                </div>
+                                <p class="text-[11px] text-neutral-400">Universidad de San Carlos</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Activities & Refs -->
+                    <div class="flex flex-col gap-8 animate-item" style="animation-delay: 500ms;">
+                        
+                        <!-- Activities -->
+                        <section>
+                            <div class="flex items-center gap-3 mb-6">
+                                <iconify-icon icon="solar:users-group-rounded-linear" class="text-teal-500" width="20" stroke-width="1.5"></iconify-icon>
+                                <h2 class="text-lg font-extralight tracking-tight text-white">Activities</h2>
+                            </div>
+                            <ul class="space-y-3">
+                                <li class="text-[11px] text-neutral-400 pb-2 border-b border-neutral-800/50">
+                                    <strong class="text-neutral-200 font-normal block mb-0.5">Vice-president</strong>
+                                    ISU Latina/o Graduate Student Assoc.
+                                </li>
+                                <li class="text-[11px] text-neutral-400 pb-2 border-b border-neutral-800/50">
+                                    <strong class="text-neutral-200 font-normal block mb-0.5">Charter Member</strong>
+                                    Lions Club “Guatemala Humanitaria”
+                                </li>
+                            </ul>
+                        </section>
+
+                        <!-- References -->
+                        <section>
+                            <div class="flex items-center gap-3 mb-4">
+                                <iconify-icon icon="solar:user-id-linear" class="text-teal-500" width="20" stroke-width="1.5"></iconify-icon>
+                                <h2 class="text-lg font-extralight tracking-tight text-white">References</h2>
+                            </div>
+                            <div class="grid grid-cols-1 gap-2">
+                                <div class="text-[11px]">
+                                    <p class="text-white">Dr. Thomas Daniels</p>
+                                    <p class="text-neutral-500">Major Professor, ECPE Faculty</p>
+                                </div>
+                                <div class="text-[11px]">
+                                    <p class="text-white">Dr. Namrata Vaswani</p>
+                                    <p class="text-neutral-500">Anderlik Professor in Engineering</p>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- Footer/Bottom Decoration -->
+                <div class="pt-6 border-t border-neutral-800 flex justify-between items-center text-[10px] text-neutral-600 animate-item" style="animation-delay: 600ms;">
+                    <span>CV.2024.FINAL_BUILD</span>
+                    <div class="flex gap-2">
+                        <div class="w-2 h-2 rounded-full bg-neutral-800"></div>
+                        <div class="w-2 h-2 rounded-full bg-neutral-800"></div>
+                        <div class="w-2 h-2 rounded-full bg-teal-900/50"></div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+</body></html>
